@@ -1,7 +1,7 @@
 class_name ScreenSampler
 extends Node
 
-@onready var position_viewport: ResolutionScaleViewport = $PositionViewport
+@onready var position_viewport: SubViewport = $PositionViewport
 @onready var unshaded_viewport: SubViewport = $UnshadedViewport
 @onready var unshaded_camera: SyncCamera = $UnshadedViewport/UnshadedCamera
 @onready var position_camera: SyncCamera = $PositionViewport/PositionCamera

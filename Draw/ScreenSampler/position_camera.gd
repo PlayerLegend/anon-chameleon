@@ -1,4 +1,4 @@
-extends SyncCamera
+extends SyncCameraCursorFoveated
 
 @export var position_material: ShaderMaterial
 @export var unwrap_material: ShaderMaterial

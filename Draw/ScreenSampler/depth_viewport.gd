@@ -1,4 +1,4 @@
-extends ResolutionScaleViewport
+extends SubViewport
 
 @export var position_material: ShaderMaterial
 @export var unwrap_material: ShaderMaterial

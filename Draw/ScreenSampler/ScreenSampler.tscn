@@ -22,19 +22,19 @@ current = true
 script = ExtResource("4_gt02k")
 metadata/_custom_type_script = "uid://b50qcqnfqntgk"
 
-[node name="PositionViewport" type="SubViewport" parent="." unique_id=715209196]
+[node name="PositionViewport" type="SubViewport" parent="." unique_id=757792359]
 own_world_3d = true
+size = Vector2i(2, 2)
 script = ExtResource("6_l5fiw")
 position_material = ExtResource("6_m38se")
 unwrap_material = ExtResource("6_cfoia")
-metadata/_custom_type_script = "uid://cbw7ntowe1waj"
 
-[node name="PositionCamera" type="Camera3D" parent="PositionViewport" unique_id=561661228]
+[node name="PositionCamera" type="Camera3D" parent="PositionViewport" unique_id=1694261853]
 current = true
 script = ExtResource("7_ochlr")
 position_material = ExtResource("6_m38se")
 unwrap_material = ExtResource("6_cfoia")
-metadata/_custom_type_script = "uid://b50qcqnfqntgk"
+metadata/_custom_type_script = "uid://ctpygjwtfbu0h"
 
 [node name="SetCursorUV" type="Node" parent="." unique_id=1445844545]
 script = ExtResource("9_60k6c")
