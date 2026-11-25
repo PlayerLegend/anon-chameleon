@@ -4,12 +4,12 @@ class_name PhysicsCharacter
 
 @export var velocity: Vector3
 @export var ground_normal: Vector3 = Vector3.UP
-@export var ground_angle_degrees: float = 10:
+@export var ground_angle_degrees: float = 10.0:
     set(value):
         ground_angle_degrees = value
-        _ground_fac = cos(deg_to_rad(ground_angle_degrees))
+        _ground_fac = cos(deg_to_rad(value))
 
-@export var _ground_fac: float
+var _ground_fac: float = cos(deg_to_rad(ground_angle_degrees))
 
 func check_onground():
     var collision = move_and_collide(-ground_normal * 0.05)
