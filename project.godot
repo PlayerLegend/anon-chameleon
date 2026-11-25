@@ -14,10 +14,31 @@ config/name="Anon Chamelion"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+NetworkTime="*uid://cnqdxyjptkfvp"
+NetworkTimeSynchronizer="*uid://5rmn2ik3kjo8"
+NetworkRollback="*uid://gas743comroj"
+NetworkEvents="*uid://bdmobxxptryj0"
+NetworkPerformance="*uid://cqgf7aqmjfoa3"
+RollbackSimulationServer="*uid://d5vx6blln3jr"
+NetworkHistoryServer="*uid://c554fbsy6yos3"
+NetworkSynchronizationServer="*uid://yrhqsbd5ubhs"
+NetworkIdentityServer="*uid://pc8gwg1lbusp"
+NetworkCommandServer="*uid://mkgjb8gdl0fp"
+RollbackLivenessServer="*uid://beo1554xbapmy"
+InterpolationServer="*uid://cg2cwink46uwm"
+WindowTiler="*uid://cmqjajhjgffm1"
+NetworkSimulator="*uid://1y2ey1e6qjwr"
+
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/netfox.extras/plugin.cfg", "res://addons/netfox.internals/plugin.cfg", "res://addons/netfox/plugin.cfg")
 
 [filesystem]
 

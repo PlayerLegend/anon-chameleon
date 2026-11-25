@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dwtwt5xo7l40p"]
+
+[ext_resource type="PackedScene" uid="uid://c1djnxv0ttqfd" path="res://PinkiePie.glb" id="1_7lfgx"]
+[ext_resource type="Script" uid="uid://tokmd0jlfm22" path="res://Draw/PaintCanvas/test_multiplayer.gd" id="1_80po3"]
+[ext_resource type="PackedScene" uid="uid://bi26venocqjak" path="res://Draw/ScreenSampler/ScreenSampler.tscn" id="3_50iqx"]
+[ext_resource type="Script" uid="uid://bywoxyfmbn2cl" path="res://Draw/PaintCanvas/paint_canvas.gd" id="4_e0i2j"]
+
+[node name="TestMultiplayer" type="Node" unique_id=1335757264 node_paths=PackedStringArray("paint_target", "pan_center", "pan_camera")]
+script = ExtResource("1_80po3")
+paint_target = NodePath("PinkiePie")
+pan_center = NodePath("Marker3D")
+pan_camera = NodePath("Camera3D")
+
+[node name="PinkiePie" parent="." unique_id=2147004903 instance=ExtResource("1_7lfgx")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1899669629]
+transform = Transform3D(0.24791919, -0.36628497, 0.8968676, 0.0030187294, 0.926057, 0.37737164, -0.96877605, -0.09085026, 0.23069301, 0.8801533, 1.0183583, 0.40788692)
+current = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1117855916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3389665, 0.688185, 0)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=519582079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0763414, 1.37637, 0)
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1494975060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33536866, 0)
+
+[node name="ScreenSampler" parent="." unique_id=1643424331 node_paths=PackedStringArray("camera") instance=ExtResource("3_50iqx")]
+camera = NodePath("../Camera3D")
+
+[node name="PaintCanvas" type="Node" parent="." unique_id=1482649515 node_paths=PackedStringArray("paint_mesh")]
+script = ExtResource("4_e0i2j")
+paint_mesh = NodePath("../PinkiePie/rig/Skeleton3D/Circle")
+metadata/_custom_type_script = "uid://bywoxyfmbn2cl"
+
+[editable path="PinkiePie"]

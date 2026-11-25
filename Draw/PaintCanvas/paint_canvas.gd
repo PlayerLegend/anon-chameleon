@@ -2,8 +2,8 @@ class_name PaintCanvas
 extends Node
 
 @export var resolution: int = 512
-@export var base_material: ShaderMaterial
-@export var outline_material: ShaderMaterial
+var _base_material: ShaderMaterial = preload("res://Draw/PaintedMeshBase.tres")
+var _outline_material: ShaderMaterial = preload("res://Draw/PaintedMeshOutline.tres")
 
 var _image_texture: ImageTexture
 var _paint_viewport: DrawPaintViewport
@@ -56,9 +56,9 @@ func _assign_paint_materials():
         var surface_name = paint_mesh.mesh.surface_get_name(i)
         
         if surface_name.to_lower().contains("outline"):
-            new_material = outline_material.duplicate()
+            new_material = _outline_material.duplicate()
         else:
-            new_material = base_material.duplicate()
+            new_material = _base_material.duplicate()
             
         new_material.set_shader_parameter("paint_albedo", paint_texture)
         
