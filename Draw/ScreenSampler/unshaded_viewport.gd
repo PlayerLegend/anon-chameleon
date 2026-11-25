@@ -10,8 +10,8 @@ func _set_unshaded(mesh_inst: MeshInstance3D) -> void:
             
 func add_meshinstance(target: MeshInstance3D):
     var sync_mesh = MeshInstanceSync.new()
-    add_child(sync_mesh)
     sync_mesh.copy = target
+    add_child(sync_mesh)
     _set_unshaded(sync_mesh)
     
 func _ready():

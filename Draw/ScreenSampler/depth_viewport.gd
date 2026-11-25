@@ -6,8 +6,8 @@ extends SubViewport
 
 func add_meshinstance(target: MeshInstance3D):
     var sync_mesh = MeshInstanceSync.new()
-    add_child(sync_mesh)
     sync_mesh.copy = target
+    add_child(sync_mesh)
     sync_mesh.material_override = position_material
     
 func _ready():
