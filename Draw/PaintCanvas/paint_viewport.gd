@@ -34,5 +34,6 @@ func _ready():
     
     var stamp_rect := TextureRect.new()
     stamp_rect.texture = _stamp_viewport.get_texture()
+    stamp_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     stamp_rect.material = _grow_material
     add_child(stamp_rect)

@@ -1,0 +1,9 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://brixyowr34ypv"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pq3hr"]
+animation = &"walk"
+
+[resource]
+states/walk/node = SubResource("AnimationNodeAnimation_pq3hr")
+states/walk/position = Vector2(366, 100)
+graph_offset = Vector2(3, -19)

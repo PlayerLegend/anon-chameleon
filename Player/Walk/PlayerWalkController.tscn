@@ -1,24 +1,13 @@
 [gd_scene format=3 uid="uid://d3th86awp2jcj"]
 
-[ext_resource type="Script" uid="uid://rge2a16hjlf3" path="res://Player/Walk/player_walk_controller.gd" id="1_pq3hr"]
-[ext_resource type="Script" uid="uid://urcxfoy3gg6m" path="res://Player/Walk/animation_tree.gd" id="2_22ode"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pq3hr"]
-animation = &"walk"
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_btql2"]
-states/walk/node = SubResource("AnimationNodeAnimation_pq3hr")
-states/walk/position = Vector2(366, 100)
-graph_offset = Vector2(3, -19)
+[ext_resource type="AnimationNodeStateMachine" uid="uid://brixyowr34ypv" path="res://Player/AnimationRootNode.tres" id="1_mx8ar"]
 
 [node name="PlayerWalkController" type="Node3D" unique_id=1263208952]
-script = ExtResource("1_pq3hr")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=125615665]
 root_motion_track = NodePath("rig/Skeleton3D:root")
 root_motion_local = true
-tree_root = SubResource("AnimationNodeStateMachine_btql2")
-script = ExtResource("2_22ode")
+tree_root = ExtResource("1_mx8ar")
 
 [node name="RootMotionView" type="RootMotionView" parent="." unique_id=1668991772]
 animation_path = NodePath("../AnimationTree")

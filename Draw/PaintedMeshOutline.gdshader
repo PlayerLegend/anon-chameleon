@@ -6,6 +6,7 @@ uniform vec4 outline_tint : source_color;
 
 void fragment() {
     vec4 paint = texture(paint_albedo, UV);
+    paint.rgb *= step(0.5, paint.a);
     //if (paint.a < 0.5)
         //discard;
     vec3 base = texture(base_albedo, UV).rgb;

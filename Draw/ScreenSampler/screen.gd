@@ -30,3 +30,6 @@ func add_visible(node: Node):
         position_viewport.add_meshinstance(node)
     for child in node.get_children():
         add_visible(child)
+        
+func _ready():
+    assert(camera)
