@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bmmge3ud41fm0"]
 
 [ext_resource type="Script" uid="uid://bq8erinljinyc" path="res://Player/Visual/test_anim.gd" id="1_5ob77"]
-[ext_resource type="Script" uid="uid://rge2a16hjlf3" path="res://Player/Visual/player_visual_controller.gd" id="3_ylrf2"]
+[ext_resource type="Script" uid="uid://rge2a16hjlf3" path="res://Player/Visual/player_controller_visual.gd" id="3_ylrf2"]
 
 [node name="TestAnim" type="Node3D" unique_id=2072130138]
 script = ExtResource("1_5ob77")
