@@ -10,15 +10,18 @@ extends Node3D
 @export var max_pitch_deg := 85.0
 var _orbit_last_mouse := Vector2.ZERO
 var _was_orbiting := false
+#@onready var paint_canvas: PaintCanvas = $PaintCanvas
+#@onready var debug_stamp: TextureRect = $DebugStamp
+
 @onready var paint_canvas: PaintCanvas = $PaintCanvas
-@onready var debug_stamp: TextureRect = $DebugStamp
 
 func _process_painting():
     paint_canvas.painting = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 
 func _ready():
     screen_sampler.add_visible(pinkie_pie)
-    debug_stamp.texture = paint_canvas.paint_texture
+    #debug_stamp.texture = paint_canvas.paint_texture
+    
 
 func _process_orbit():
     var orbiting := Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE)

@@ -1,52 +1,81 @@
 class_name PaintCanvas
 extends Node
 
-@onready var accumulate_viewport: SubViewport = $AccumulateViewport
-@onready var unwrap_mesh: MeshInstanceSync = $AccumulateViewport/PaintViewport/UnwrapMesh
+@export var resolution: int = 512
 @export var base_material: ShaderMaterial
 @export var outline_material: ShaderMaterial
 
-func _assign_paint_materials(target: MeshInstance3D):
-    var paint_tex := accumulate_viewport.get_texture()
+var _image_texture: ImageTexture
+var _paint_viewport: DrawPaintViewport
+@export var paint_mesh: MeshInstance3D
 
-    for i in target.mesh.get_surface_count():
-        var old_mat := target.mesh.surface_get_material(i)
+func broadcast() -> void:
+    if _paint_viewport:
+        _receive_broadcast(_paint_viewport.get_texture().get_image().save_webp_to_buffer(true, 0.8))
+    else:
+        if is_multiplayer_authority():
+            push_error("Accumulate viewport should be set but isn't")
+        else:
+            push_error("Called broadcast() on a remote canvas")
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_broadcast(bytes: PackedByteArray) -> void:
+    if is_multiplayer_authority():
+        push_error("Tried to receive a texture on the authority")
+        return
+    
+    var image := Image.new()
+    image.load_webp_from_buffer(bytes)
+    
+    if _image_texture:
+        _image_texture.update(image)
+    else:
+        push_error("Client is missing its texture")
+
+func _create_texture() -> Texture:
+    if is_multiplayer_authority():
+        assert(!_paint_viewport)
+        _paint_viewport = DrawPaintViewport.new()
+        _paint_viewport.mesh_instance = paint_mesh
+        add_child(_paint_viewport)
+        return _paint_viewport.get_texture()
+    else:
+        var empty_image := Image.create_empty(resolution, resolution, false, Image.FORMAT_RGBA8)
+        _image_texture = ImageTexture.create_from_image(empty_image)
+        return _image_texture
+
+func _assign_paint_materials():
+    var paint_texture := _create_texture()
+    
+    for i in paint_mesh.mesh.get_surface_count():
+        var old_mat := paint_mesh.mesh.surface_get_material(i)
 
         var new_material: ShaderMaterial
         
-        var surface_name = target.mesh.surface_get_name(i)
+        var surface_name = paint_mesh.mesh.surface_get_name(i)
         
         if surface_name.to_lower().contains("outline"):
             new_material = outline_material.duplicate()
         else:
             new_material = base_material.duplicate()
             
-        new_material.set_shader_parameter("paint_albedo", paint_tex)
+        new_material.set_shader_parameter("paint_albedo", paint_texture)
         
         if old_mat is BaseMaterial3D:
             new_material.set_shader_parameter("base_albedo", old_mat.albedo_texture)
 
-        target.set_surface_override_material(i, new_material)
-        
-func _deferred_set_mesh_instance():
-    unwrap_mesh.copy =  mesh_instance
-    _assign_paint_materials(mesh_instance)
-    
-@export var mesh_instance: MeshInstance3D:
-    set(value):
-        assert(!mesh_instance)
-        assert(value)
-        mesh_instance = value
-        _deferred_set_mesh_instance.call_deferred()
+        paint_mesh.set_surface_override_material(i, new_material)
 
-var paint_texture: ViewportTexture:
-    get():
-        return accumulate_viewport.get_texture()
+func _ready():
+    _assign_paint_materials()
 
 var painting: bool:
     set(value):
         if painting == value:
             return
-        print("Painting ", value)
         painting = value
-        accumulate_viewport.painting = value
+        if _paint_viewport:
+            print("Painting ", value)
+            _paint_viewport.painting = value
+        else:
+            push_warning("No paint viewport")

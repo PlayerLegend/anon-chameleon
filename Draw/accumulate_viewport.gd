@@ -1,3 +1,4 @@
+
 extends SubViewport
 @export var paint_viewport: SubViewport
 @export var stamp_rect: TextureRect

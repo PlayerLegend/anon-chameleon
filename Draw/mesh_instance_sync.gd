@@ -8,6 +8,7 @@ extends MeshInstance3D
         copy = value
         mesh = copy.mesh
         skin = copy.skin
+        top_level = true
         skeleton = get_path_to(copy.get_node(copy.skeleton))
         value.tree_exited.connect(_on_copy_tree_exited)
         process_priority = copy.process_priority + 1

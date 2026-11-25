@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cgexjgprkgq77" path="res://Draw/test.gd" id="1_caliq"]
 [ext_resource type="PackedScene" uid="uid://c1djnxv0ttqfd" path="res://PinkiePie.glb" id="2_1854s"]
+[ext_resource type="Script" uid="uid://bywoxyfmbn2cl" path="res://Draw/PaintCanvas/paint_canvas.gd" id="4_1854s"]
 [ext_resource type="PackedScene" uid="uid://bi26venocqjak" path="res://Draw/ScreenSampler/ScreenSampler.tscn" id="4_kdtnq"]
-[ext_resource type="PackedScene" uid="uid://tc04yg80cioy" path="res://Draw/PaintCanvas/PaintCanvas.tscn" id="5_mj4od"]
+[ext_resource type="Material" uid="uid://c2eydaw0d8owf" path="res://Draw/PaintedMeshBase.tres" id="5_mio5w"]
+[ext_resource type="Material" uid="uid://bfv06ywknvio5" path="res://Draw/PaintedMeshOutline.tres" id="6_kdtnq"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_otbpq"]
 viewport_path = NodePath("AccumulateViewport/PaintViewport")
@@ -32,9 +34,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33536866, 0)
 [node name="ScreenSampler" parent="." unique_id=1643424331 node_paths=PackedStringArray("camera") instance=ExtResource("4_kdtnq")]
 camera = NodePath("../Camera3D")
 
-[node name="PaintCanvas" parent="." unique_id=585572917 node_paths=PackedStringArray("mesh_instance") instance=ExtResource("5_mj4od")]
-mesh_instance = NodePath("../PinkiePie/rig/Skeleton3D/Circle")
-
 [node name="PinkiePie" parent="." unique_id=1415187252 instance=ExtResource("2_1854s")]
 
 [node name="DebugStamp" type="TextureRect" parent="." unique_id=1652268622]
@@ -45,5 +44,12 @@ expand_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1823493056]
 environment = SubResource("Environment_qdswm")
+
+[node name="PaintCanvas" type="Node" parent="." unique_id=1459283721 node_paths=PackedStringArray("paint_mesh")]
+script = ExtResource("4_1854s")
+base_material = ExtResource("5_mio5w")
+outline_material = ExtResource("6_kdtnq")
+paint_mesh = NodePath("../PinkiePie/rig/Skeleton3D/Circle")
+metadata/_custom_type_script = "uid://bywoxyfmbn2cl"
 
 [editable path="PinkiePie"]
