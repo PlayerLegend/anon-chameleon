@@ -5,6 +5,7 @@ extends Node3D
 @export var pan_center: Node3D
 @export var pan_camera: Camera3D
 
+@export var orbit_sensitivity := 0.005
 @export var min_pitch_deg := -85.0
 @export var max_pitch_deg := 85.0
 var _orbit_last_mouse := Vector2.ZERO
@@ -18,7 +19,6 @@ func _process_painting():
 func _ready():
     screen_sampler.add_visible(paint_target)
     
-
 func _process_orbit():
     var orbiting := Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE)
     var mouse := get_viewport().get_mouse_position()
