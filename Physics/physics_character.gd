@@ -11,20 +11,18 @@ class_name PhysicsCharacter
 
 var _ground_fac: float = cos(deg_to_rad(ground_angle_degrees))
 
-func check_onground():
-    var collision = move_and_collide(-ground_normal * 0.05)
+func check_onground() -> bool:
+    var collision := move_and_collide(-ground_normal * 0.05, true)
     if not collision:
         return false
-        
+    
     var normal = collision.get_normal()
     
     if normal.dot(ground_normal) > _ground_fac:
-        print("On ground")
         return true
-    
-    print("On slope")
+	
     return false
-    
+
 func slide_to_position(target: Vector3) -> PhysicsCollision:
     var start_pos = global_position
     var motion: Vector3 = target - global_position
