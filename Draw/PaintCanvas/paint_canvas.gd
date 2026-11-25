@@ -9,9 +9,9 @@ var _image_texture: ImageTexture
 var _paint_viewport: DrawPaintViewport
 @export var paint_mesh: MeshInstance3D
 
-func broadcast() -> void:
+func _broadcast() -> void:
     if _paint_viewport:
-        _receive_broadcast(_paint_viewport.get_texture().get_image().save_webp_to_buffer(true, 0.8))
+        _receive_broadcast.rpc(_paint_viewport.get_texture().get_image().save_webp_to_buffer(true, 0.8))
     else:
         if is_multiplayer_authority():
             push_error("Accumulate viewport should be set but isn't")
@@ -37,6 +37,7 @@ func _create_texture() -> Texture:
         assert(!_paint_viewport)
         _paint_viewport = DrawPaintViewport.new()
         _paint_viewport.mesh_instance = paint_mesh
+        _paint_viewport.size = Vector2i.ONE * resolution
         add_child(_paint_viewport)
         return _paint_viewport.get_texture()
     else:
@@ -79,3 +80,5 @@ var painting: bool:
             _paint_viewport.painting = value
         else:
             push_warning("No paint viewport")
+        if not painting:
+            _broadcast.call_deferred()

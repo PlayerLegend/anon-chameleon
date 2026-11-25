@@ -29,6 +29,7 @@ func _ready():
     
     _stamp_viewport = DrawStampViewport.new()
     _stamp_viewport.mesh_instance = mesh_instance
+    _stamp_viewport.size = size
     add_child(_stamp_viewport)
     
     var stamp_rect := TextureRect.new()
