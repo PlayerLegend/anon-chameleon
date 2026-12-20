@@ -45,8 +45,10 @@ func _deferred_set_model():
     _animation_tree.set_view_model(gltf_root)
     _add_paint_canvases(gltf_root)
 
-func walk_anim():
+func animate_walk(direction: Vector3):
     _state_machine.travel("walk")
+    direction.y = 0
+    global_basis = Basis.looking_at(direction)
 
 func _child_entered_tree(new_child: Node):
     for child in get_children():
